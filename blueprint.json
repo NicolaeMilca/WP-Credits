@@ -7,17 +7,10 @@
   },
   "steps": [
     {
-      "step": "installTheme",
-      "themeData": {
-        "resource": "wordpress.org/themes",
-        "slug": "astra"
-      }
-    },
-    {
-      "step": "importWxr",
-      "file": {
+      "step": "importWordPressFiles",
+      "wordPressFilesZip": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/NicolaeMilca/WP-Credits/main/content.xml"
+        "url": "https://www.dropbox.com/scl/fi/g0zof35u3415yym8v6t73/fluffy-tails.zip?rlkey=ra027sej4ie5bbjlfn7it42oa&st=e3g3kzas&dl=1"
       }
     }
   ]
