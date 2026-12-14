@@ -23,7 +23,7 @@
                 "resource": "url",
                 "url": "https://raw.githubusercontent.com/NicolaeMilca/WP-Credits/main/uploads.zip"
             },
-            "extractToPath": "/wordpress/wp-content/uploads/2026/12"
+            "extractToPath": "extractToPath": "/wordpress/wp-content"
         },
         {
             "step": "runPHP",
