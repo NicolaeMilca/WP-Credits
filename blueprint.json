@@ -23,7 +23,7 @@
                 "resource": "url",
                 "url": "https://raw.githubusercontent.com/NicolaeMilca/WP-Credits/main/uploads.zip"
             },
-            "extractToPath": "/wordpress/wp-content/uploads"
+            "extractToPath": "/wordpress/wp-content/uploads/2026/12"
         },
         {
             "step": "runPHP",
@@ -38,7 +38,7 @@
         },
         {
             "step": "runPHP",
-            "code": "<?php\nrequire '/wordpress/wp-load.php';\n\n$front = get_page_by_path('home');\nif (!$front) {\n    $front = get_page_by_path('acasa');\n}\nif (!$front) {\n    $pages = get_pages(array('sort_column' => 'ID', 'sort_order' => 'ASC'));\n    if (!empty($pages)) {\n        $front = $pages[0];\n    }\n}\nif ($front) {\n    update_option('show_on_front', 'page');\n    update_option('page_on_front', $front->ID);\n}"
+            "code": "<?php\nrequire '/wordpress/wp-load.php';\nglobal $wpdb;\n\n$new_url = site_url();\n$wpdb->query($wpdb->prepare(\n    \"UPDATE {$wpdb->posts} SET post_content = REGEXP_REPLACE(post_content, 'https?://playground\\.wordpress\\.net/scope:[^/\"\\']+', %s)\",\n    $new_url\n));\n\n$front = get_page_by_path('home');\nif (!$front) {\n    $front = get_page_by_path('acasa');\n}\nif (!$front) {\n    $pages = get_pages(array('sort_column' => 'ID', 'sort_order' => 'ASC'));\n    if (!empty($pages)) {\n        $front = $pages[0];\n    }\n}\nif ($front) {\n    update_option('show_on_front', 'page');\n    update_option('page_on_front', $front->ID);\n}"
         }
     ]
 }
