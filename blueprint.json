@@ -1,17 +1,36 @@
 {
-  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-  "landingPage": "/",
-  "preferredVersions": {
-    "php": "8.2",
-    "wp": "latest"
-  },
-  "steps": [
-    {
-      "step": "importWordPressFiles",
-      "wordPressFilesZip": {
-        "resource": "url",
-        "url": "https://www.dropbox.com/scl/fi/g0zof35u3415yym8v6t73/fluffy-tails.zip?rlkey=ra027sej4ie5bbjlfn7it42oa&st=e3g3kzas&dl=1"
-      }
-    }
-  ]
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "landingPage": "/",
+    "login": true,
+    "siteOptions": {
+        "blogname": "Fluffy Tails",
+        "blogdescription": "Animal Shelter & Pet Adoption"
+    },
+    "plugins": [
+        "contact-form-7"
+    ],
+    "steps": [
+        {
+            "step": "installTheme",
+            "themeData": {
+                "resource": "wordpress.org/themes",
+                "slug": "astra"
+            }
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php\nrequire '/wordpress/wp-load.php';\n\n$posts = get_posts(array(\n    'numberposts' => -1,\n    'post_type' => array('post', 'page'),\n    'post_status' => 'any'\n));\n\nforeach ($posts as $post) {\n    wp_delete_post($post->ID, true);\n}"
+        },
+        {
+            "step": "importWxr",
+            "file": {
+                "resource": "url",
+                "url": "https://raw.githubusercontent.com/NicolaeMilca/WP-Credits/main/content.xml"
+            }
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php\nrequire '/wordpress/wp-load.php';\n\n$front = get_page_by_path('home');\nif (!$front) {\n    $front = get_page_by_path('acasa');\n}\nif (!$front) {\n    $pages = get_pages(array('sort_column' => 'ID', 'sort_order' => 'ASC'));\n    if (!empty($pages)) {\n        $front = $pages[0];\n    }\n}\nif ($front) {\n    update_option('show_on_front', 'page');\n    update_option('page_on_front', $front->ID);\n}"
+        }
+    ]
 }
